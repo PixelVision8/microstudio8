@@ -1,0 +1,171 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title 98.css Test Page - PV8 Components
+    link(rel="stylesheet" href="/css/98.css")
+    style.
+      body { 
+        padding: 20px; 
+        background: #c0c7c8;
+      }
+      .test-section {
+        margin-bottom: 30px;
+      }
+      .component-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 10px;
+      }
+  body
+    .window
+      .title-bar
+        .title-bar-text 98.css Test Page - PV8 Components
+        .title-bar-controls
+          button(aria-label="Minimize")
+          button(aria-label="Maximize") 
+          button(aria-label="Close")
+      .window-body
+        h1 98.css Component Test
+        p This page demonstrates the base 98.css components that we'll customize for PixelVision 8.
+        
+        .test-section
+          h2 Basic Components
+          .component-grid
+            .window
+              .title-bar
+                .title-bar-text Sample Window
+              .window-body
+                p This is a basic window component.
+                button Default Button
+                button.default Default Button (focused)
+            
+            .sunken-panel
+              h3 Sunken Panel
+              p Content in a sunken panel for displaying information.
+        
+        .test-section
+          h2 Form Controls
+          .field-row
+            label
+              input(type="radio" name="test" checked)
+              | Radio Option 1
+          .field-row
+            label
+              input(type="radio" name="test")
+              | Radio Option 2
+          .field-row
+            label
+              input(type="checkbox" checked)
+              | Checkbox Option
+          .field-row
+            label Text Input:
+            input(type="text" placeholder="Enter text here")
+          .field-row
+            label Select:
+            select
+              option Option 1
+              option Option 2
+              option Option 3
+        
+        .test-section
+          h2 Tables
+          table.interactive
+            thead
+              tr
+                th Name
+                th Size
+                th Type
+            tbody
+              tr
+                td example.txt
+                td 2KB
+                td Text File
+              tr.highlighted
+                td image.png
+                td 156KB
+                td Image
+              tr
+                td music.mp3
+                td 2.1MB
+                td Audio
+        
+        .test-section
+          h2 Tree View
+          ul.tree-view
+            li
+              strong Folder 1
+              ul
+                li Item 1.1
+                li Item 1.2
+                li
+                  strong Subfolder
+                  ul
+                    li Item 1.2.1
+            li
+              strong Folder 2
+              ul
+                li Item 2.1
+        
+        .test-section
+          h2 Tabs (PV8 Application View Preview)
+          menu(role="tablist")
+            li(role="tab" aria-selected="true")
+              a(href="#tab1") Code
+            li(role="tab")
+              a(href="#tab2") Sprites  
+            li(role="tab")
+              a(href="#tab3") Maps
+            li(role="tab")
+              a(href="#tab4") Sounds
+            li(role="tab")
+              a(href="#tab5") Music
+          .window(role="tabpanel")
+            .window-body
+              h3 Code Editor Area
+              p This would be where the code editor interface goes.
+              .sunken-panel
+                pre
+                  code.
+                    // Sample microStudio code
+                    init = function()
+                      // Game initialization
+                    end
+                    
+                    update = function()
+                      // Game update loop
+                    end
+        
+        .test-section
+          h2 Status Bar (PV8 Menu Bar Preview)
+          .status-bar
+            .status-bar-field Info
+            .status-bar-field Font/Keyboard
+            .status-bar-field Developer
+            .status-bar-field Exit
+        
+        .test-section
+          h2 Progress Indicators
+          .field-row
+            label Loading:
+            .progress-indicator
+              .progress-indicator-bar(style="width: 65%")
+          .field-row  
+            label Segmented:
+            .progress-indicator.segmented
+              .progress-indicator-bar(style="width: 40%")
+        
+        hr
+        p
+          strong Next Steps:
+          | Based on issue #10, we need to create custom PV8 components including:
+        ul
+          li Application View (main screen with title at top, nav bar at bottom)
+          li Folder Tabs (top tabs, drop-down style, supports sub-tabs like A–Z navigation)
+          li Menu Bar (bottom bar: info button, font/keyboard options, developer actions, exit button)
+          li Floating Bar (extra overflow actions)
+          li Handwriting toggle/keyboard option for input fields
+          li Line-by-line scrollers with paging
+          li Status bars with icons/text on lines

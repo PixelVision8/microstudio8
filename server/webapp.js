@@ -176,6 +176,13 @@ this.WebApp = (function() {
         return res.redirect("https://discord.gg/nEMpBU7");
       };
     })(this));
+    this.app.get(/^\/98css-test\/?$/, (function(_this) {
+      return function(req, res) {
+        var page;
+        page = pug.compileFile("../templates/98css-test.pug");
+        return res.send(page());
+      };
+    })(this));
     this.app.get(/^\/v\/\d+\/[a-z0-9A-Z]+\/?$/, (function(_this) {
       return function(req, res, next) {
         var redir, s, token, user, userid;

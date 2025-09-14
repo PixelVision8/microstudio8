@@ -157,6 +157,10 @@ class @WebApp
     @app.get /^\/discord\/?$/, (req,res)=>
       res.redirect "https://discord.gg/nEMpBU7"
 
+    @app.get /^\/98css-test\/?$/, (req,res)=>
+      page = pug.compileFile "../templates/98css-test.pug"
+      res.send page()
+
     # email validation
     @app.get /^\/v\/\d+\/[a-z0-9A-Z]+\/?$/,(req,res,next)=>
       #console.info "matched email validation"
